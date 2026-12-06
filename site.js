@@ -56,7 +56,7 @@ menuButton.addEventListener('click', () => setMenu(menu.hidden));
 menu.addEventListener('click', event => {
   if (event.target.closest('a')) setMenu(false);
 });
-matchMedia('(min-width: 801px)').addEventListener('change', () => setMenu(false));
+matchMedia('(min-width: 881px)').addEventListener('change', () => setMenu(false));
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !menu.hidden) {
     setMenu(false);
@@ -68,10 +68,14 @@ const accessDialog = document.getElementById('access-dialog');
 document.getElementById('show-access').addEventListener('click', () => accessDialog.showModal());
 
 const photos = [
-  {file:'cover', title:'Практика на модели', alt:'Профиль модели и рука косметолога в перчатке.'},
-  {file:'hands-bw', title:'Работа руками', alt:'Косметолог проводит веерной кистью по лбу модели.'},
-  {file:'atelier-bw', title:'У кушетки', alt:'Косметолог осматривает кожу модели у окна в кабинете.'},
-  {file:'study-bw', title:'На рабочем столе', alt:'Веерная кисть и стеклянная чаша на металлическом лотке.'}
+  {file:'studio-seated', title:'В студии', alt:'Елена Климова в белом костюме сидит на высоком стуле.'},
+  {file:'materials', title:'В кабинете', alt:'Елена за столом показывает набор косметических средств.'},
+  {file:'studio-close', title:'Студийный портрет', alt:'Елена в тёмном костюме держит в руке упаковки средств.'},
+  {file:'studio-white', title:'В белом', alt:'Портрет Елены в белом костюме в полный рост.'},
+  {file:'studio-black', title:'В тёмном', alt:'Студийный портрет Елены в тёмном костюме в полный рост.'},
+  {file:'cabinet-smile', title:'В белом халате', alt:'Улыбающаяся Елена в белом халате и чёрной перчатке.'},
+  {file:'cabinet-profile', title:'В рабочем халате', alt:'Крупный портрет Елены в кабинете с рукой у лица.'},
+  {file:'cabinet-portrait', title:'Портрет в кабинете', alt:'Елена в белом рабочем халате смотрит в камеру.'}
 ];
 const photoDialog = document.getElementById('photo-dialog');
 const photoImage = document.getElementById('photo-image');
@@ -80,7 +84,7 @@ let currentPhoto = 0;
 function showPhoto(index) {
   currentPhoto = (index + photos.length) % photos.length;
   const photo = photos[currentPhoto];
-  photoImage.src = 'assets/' + photo.file + '.jpg';
+  photoImage.src = 'assets/elena/' + photo.file + '.webp';
   photoImage.alt = photo.alt;
   document.getElementById('photo-title').textContent = photo.title;
   document.getElementById('photo-counter').textContent = (currentPhoto + 1) + ' / ' + photos.length;
