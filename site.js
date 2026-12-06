@@ -29,8 +29,8 @@ hero.addEventListener('pointermove', event => {
   const bounds = hero.getBoundingClientRect();
   const x = (event.clientX - bounds.left) / bounds.width - 0.5;
   const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-  portrait.style.setProperty('--mouse-x', (x * 36).toFixed(1) + 'px');
-  portrait.style.setProperty('--mouse-y', (y * 16).toFixed(1) + 'px');
+  portrait.style.setProperty('--mouse-x', (x * 6).toFixed(2) + 'px');
+  portrait.style.setProperty('--mouse-y', (y * 3).toFixed(2) + 'px');
 });
 hero.addEventListener('pointerleave', centerPortrait);
 hero.addEventListener('pointercancel', centerPortrait);

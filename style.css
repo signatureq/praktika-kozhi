@@ -268,7 +268,7 @@ footer {border-top:1px solid var(--line)}
   to {color:#f8f8f8}
 }
 @keyframes portrait-settle {
-  from {opacity:.68; translate:0 7px}
+  from {opacity:.94; translate:0 2px}
   to {opacity:1; translate:0 0}
 }
 @keyframes menu-arrive {
@@ -277,7 +277,7 @@ footer {border-top:1px solid var(--line)}
 }
 @media (prefers-reduced-motion:no-preference) {
   .hero h1 {animation:cover-ink 480ms ease-out}
-  .cover-model {animation:portrait-settle 680ms cubic-bezier(.2,.7,.25,1)}
+  .cover-model {animation:portrait-settle 1.2s ease-in-out}
   #site-header:not([hidden]) {animation:menu-arrive 230ms ease-out}
 }
 @media screen and (prefers-reduced-motion:no-preference) {
@@ -285,7 +285,7 @@ footer {border-top:1px solid var(--line)}
   [data-photo-reveal].photo-pending {opacity:.4; scale:.965; translate:0 14px; transition:none}
 }
 @media (min-width:881px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .cover-model {transform:translate(calc(-50% + var(--mouse-x,0px)),var(--mouse-y,0px)); transition:transform 650ms cubic-bezier(.18,.65,.25,1)}
+  .cover-model {transform:translate(calc(-50% + var(--mouse-x,0px)),var(--mouse-y,0px)); transition:transform 1.5s cubic-bezier(.25,.35,.3,1)}
 }
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}*,*::before,*::after {transition:none!important}
