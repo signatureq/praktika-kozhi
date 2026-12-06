@@ -69,18 +69,11 @@ footer>a:last-child {font-size:.88rem}
 body:has(dialog[open]) {overflow:hidden}
 dialog {width:min(450px,calc(100% - 28px)); max-height:calc(100dvh - 28px); padding:34px; border:0; border-radius:12px; background:var(--paper); color:var(--ink)}
 dialog::backdrop {background:#0a0a0ace}
-dialog .close,.photo-controls button {width:36px; height:36px; padding:5px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--ink)}
+dialog .close {width:36px; height:36px; padding:5px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--ink)}
 dialog .close {position:absolute; right:12px; top:12px; z-index:2}
 dialog .close svg {width:20px; height:20px}
-#photo-dialog {padding:0; width:min(940px,calc(100% - 28px)); color:var(--paper); background:#171717}
-#photo-image {width:100%; height:min(62vh,600px); object-fit:contain; background:#090909}
-.photo-controls {display:flex; justify-content:space-between; align-items:center; padding:16px 22px}
-.photo-controls small {color:var(--light); font-size:.8rem; font-variant-numeric:tabular-nums}
-.photo-controls h3 {font-size:1.3rem; margin-top:3px}
-.photo-controls>div:last-child {display:flex; gap:8px}
-.photo-controls button {width:40px;height:40px; background:transparent; color:var(--paper); border-color:#8e8e8e}
-.photo-controls svg {width:18px;height:18px}
-#prev-photo svg {transform:rotate(180deg)}
+#photo-dialog {padding:0; width:fit-content; max-width:calc(100% - 28px); color:var(--paper); background:#171717}
+#photo-image {width:auto; height:auto; max-height:calc(100dvh - 28px); object-fit:contain; background:#090909}
 :root {--round:clamp(20px,2.1vw,34px);--mist:#efefed}
 .pad {padding:clamp(48px,5.6vw,92px) var(--gutter)}
 .header-button,.button {border-radius:100px}
@@ -118,12 +111,7 @@ dialog .close svg {width:20px; height:20px}
 .author-copy .lead {font-weight:670;margin:16px 0 12px;color:#222}
 .author-copy>p:not(.eyebrow) {max-width:38em}
 .author-copy>p:not(.eyebrow):not(.lead),.program-intro>p:not(.eyebrow) {color:var(--muted)}
-.author-copy blockquote {margin:24px 0;padding-left:17px;border-left:2px solid #454545;font-size:clamp(19px,1.64vw,27px);line-height:1.35;letter-spacing:-.025em;text-wrap:pretty}
-.album-link {display:inline-flex;align-items:center;gap:12px;border:0;background:transparent;padding:4px 0;font-size:.86rem;font-weight:680}
-.album-link:hover span:nth-child(2) {text-decoration:underline}
-.album-thumbs {display:flex;padding-right:2px}
-.album-thumbs img {width:33px;height:33px;object-fit:cover;object-position:50% 24%;border:2px solid white;border-radius:50%}
-.album-thumbs img+img {margin-left:-9px}
+.author-copy blockquote {margin:24px 0 0;padding-left:17px;border-left:2px solid #454545;font-size:clamp(19px,1.64vw,27px);line-height:1.35;letter-spacing:-.025em;text-wrap:pretty}
 .audience {background:var(--mist)}
 .section-head {margin-bottom:clamp(21px,2.8vw,42px)}
 .audience-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -279,7 +267,7 @@ dialog {border-radius:22px}
   .author {grid-template-columns:1fr;gap:22px}
   .author-portrait {height:auto;aspect-ratio:1.18}
   .author-portrait>img {position:absolute;inset:0;object-position:50% 20%}
-  .author-copy blockquote {margin:17px 0}.album-thumbs img {width:31px;height:31px}
+  .author-copy blockquote {margin:17px 0 0}
   .audience-grid {grid-template-columns:1fr;gap:10px}
   .audience-grid article {display:grid;grid-template-columns:34px 1fr;align-items:start;gap:12px;padding:19px}
   .audience-grid svg {width:32px;height:32px;margin:0;padding:6px}
@@ -308,7 +296,7 @@ dialog {border-radius:22px}
   .admission-photo {grid-row:1;min-height:0;height:clamp(155px,48vw,255px)}
   .admission-photo>img {object-position:50% 20%}
   footer {min-height:67px;padding-inline:var(--gutter);gap:8px}footer .brand {font-size:.89rem;gap:6px}footer .brand img {width:23px}
-  dialog {padding:25px 20px}.photo-controls {padding:13px 15px}.photo-controls h3 {font-size:1.07rem}
+  dialog {padding:25px 20px}
 }
 @keyframes portrait-settle {
   from {opacity:.94; translate:0 2px}

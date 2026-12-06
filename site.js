@@ -67,43 +67,17 @@ document.addEventListener('keydown', event => {
 const accessDialog = document.getElementById('access-dialog');
 document.getElementById('show-access').addEventListener('click', () => accessDialog.showModal());
 
-const photos = [
-  {file:'studio-seated', title:'В студии', alt:'Елена Климова в белом костюме сидит на высоком стуле.'},
-  {file:'materials', title:'В кабинете', alt:'Елена за столом показывает набор косметических средств.'},
-  {file:'studio-close', title:'Студийный портрет', alt:'Елена в тёмном костюме держит в руке упаковки средств.'},
-  {file:'studio-white', title:'В белом', alt:'Портрет Елены в белом костюме в полный рост.'},
-  {file:'studio-black', title:'В тёмном', alt:'Студийный портрет Елены в тёмном костюме в полный рост.'},
-  {file:'cabinet-smile', title:'В белом халате', alt:'Улыбающаяся Елена в белом халате и чёрной перчатке.'},
-  {file:'cabinet-profile', title:'В рабочем халате', alt:'Крупный портрет Елены в кабинете с рукой у лица.'},
-  {file:'cabinet-portrait', title:'Портрет в кабинете', alt:'Елена в белом рабочем халате смотрит в камеру.'}
-];
 const photoDialog = document.getElementById('photo-dialog');
 const photoImage = document.getElementById('photo-image');
-let currentPhoto = 0;
 
-function showPhoto(index) {
-  currentPhoto = (index + photos.length) % photos.length;
-  const photo = photos[currentPhoto];
-  photoImage.src = 'assets/elena/' + photo.file + '.webp?v=19';
-  photoImage.alt = photo.alt;
-  document.getElementById('photo-title').textContent = photo.title;
-  document.getElementById('photo-counter').textContent = (currentPhoto + 1) + ' / ' + photos.length;
-}
-
-document.querySelectorAll('[data-photo]').forEach(button => {
+for (const button of document.querySelectorAll('.photo-button')) {
   button.addEventListener('click', () => {
-    showPhoto(Number(button.dataset.photo));
+    const portrait = button.querySelector('img');
+    photoImage.src = portrait.currentSrc || portrait.src;
+    photoImage.alt = portrait.alt;
     photoDialog.showModal();
   });
-});
-document.getElementById('next-photo').addEventListener('click', () => showPhoto(currentPhoto + 1));
-document.getElementById('prev-photo').addEventListener('click', () => showPhoto(currentPhoto - 1));
-photoDialog.addEventListener('keydown', event => {
-  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-    event.preventDefault();
-    showPhoto(currentPhoto + (event.key === 'ArrowRight' ? 1 : -1));
-  }
-});
+}
 
 for (const dialog of document.querySelectorAll('dialog')) {
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
