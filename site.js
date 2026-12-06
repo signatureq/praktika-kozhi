@@ -7,6 +7,15 @@ function setMenu(open) {
   menuButton.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
 }
 
+const header = document.getElementById('site-header');
+const hero = document.querySelector('.hero');
+const headerObserver = new IntersectionObserver(([entry]) => {
+  const belowCover = !entry.isIntersecting && entry.boundingClientRect.bottom <= 88;
+  header.hidden = !belowCover;
+  if (!belowCover) setMenu(false);
+}, {rootMargin:'-88px 0px 0px 0px'});
+headerObserver.observe(hero);
+
 menuButton.addEventListener('click', () => setMenu(menu.hidden));
 menu.addEventListener('click', event => {
   if (event.target.closest('a')) setMenu(false);

@@ -14,7 +14,7 @@
   --line:#cccccc; --muted:#555555; --gutter:clamp(24px,4vw,70px); color-scheme:light; accent-color:var(--ink); -webkit-tap-highlight-color:rgba(127,127,127,.23);
 }
 * {box-sizing:border-box}
-html {scroll-behavior:smooth; scroll-padding-top:18px; scrollbar-color:#a2a2a2 #efefef}
+html {scroll-behavior:smooth; scroll-padding-top:84px; scrollbar-color:#a2a2a2 #efefef}
 body {margin:0; padding:16px clamp(12px,1.9vw,38px); background:var(--frame); color:var(--ink); font:480 16px/1.6 Manrope,Arial,sans-serif; -webkit-font-smoothing:antialiased}
 .sheet {max-width:1580px; margin:auto; overflow:clip; background:var(--paper); border-radius:14px}
 h1,h2,h3,p,figure,ul,ol {margin:0}
@@ -36,7 +36,19 @@ main img, #photo-image {filter:grayscale(1)}
 .skip:focus {top:8px}
 .pad {padding:clamp(50px,5.1vw,84px) var(--gutter)}
 .dark {background:var(--ink); color:var(--paper)}
-header {background:var(--paper); position:relative; z-index:4}
+#site-header {
+  position:fixed; z-index:5; inset:8px 0 auto; margin-inline:auto;
+  width:min(1040px,calc(100% - 32px)); max-height:calc(100dvh - 16px); overflow-y:auto;
+  color:#fafafa; background:#161616; border:1px solid #444; border-radius:17px;
+  box-shadow:0 6px 24px #0002;
+}
+#site-header .masthead {min-height:58px; padding-inline:18px}
+#site-header .brand {font-size:clamp(17px,1.8vw,22px)}
+#site-header .brand img {width:29px;height:29px;filter:invert(1)}
+#site-header .header-button {background:#f5f5f5;color:#161616}
+#site-header .header-button:hover {background:#dcdcdc}
+#site-header .menu-toggle {color:#fafafa;border-color:#626262}
+#site-header #mobile-nav,#site-header #mobile-nav a {border-color:#464646}
 .masthead,footer {min-height:74px; padding:0 var(--gutter); display:flex; gap:20px; align-items:center; justify-content:space-between}
 .brand {display:inline-flex; align-items:center; gap:10px; white-space:nowrap; font-size:clamp(21px,1.8vw,30px); letter-spacing:-.04em; line-height:1.1; font-weight:780}
 .desktop-nav,.mast-actions {display:flex; align-items:center}
@@ -100,8 +112,10 @@ dialog p {font-size:.94rem; color:var(--muted); margin:8px 0}
 :root {--round:clamp(20px,2.4vw,36px)}
 .header-button,.button {border-radius:100px}
 .hero {position:relative; isolation:isolate; overflow:hidden; background:#080808; color:#f8f8f8; container-type:inline-size; height:clamp(580px,47.5vw,755px)}
-.hero h1 {position:absolute; z-index:0; inset:3.5cqw 0 auto; margin:0; text-align:center; font-family:Unbounded,Manrope,Arial,sans-serif; font-size:11.85cqw; font-weight:450; line-height:1; letter-spacing:-.025em; word-spacing:.04em; white-space:nowrap}
-.cover-model {position:absolute; z-index:1; top:9cqw; left:51.5%; transform:translateX(-50%); height:92%; width:auto; max-width:none; pointer-events:none; mask-image:linear-gradient(to right,#000 89%,transparent), linear-gradient(to bottom,#000 87%,transparent);mask-composite:intersect}
+.hero h1 {position:absolute; inset:3.5cqw 0 auto; margin:0; text-align:center; font-family:Unbounded,Manrope,Arial,sans-serif; font-size:11.85cqw; font-weight:450; line-height:1; letter-spacing:-.025em; word-spacing:.04em; white-space:nowrap}
+/* The typeface's Bulgarian alternate gives Cyrillic el a diagonal left leg. */
+.cover-el {font-language-override:"BGR"; position:relative; z-index:2}
+.cover-model {position:absolute; z-index:1; top:9cqw; left:49%; transform:translateX(-50%); height:92%; width:auto; max-width:none; pointer-events:none; mask-image:linear-gradient(to right,#000 89%,transparent), linear-gradient(to bottom,#000 87%,transparent);mask-composite:intersect}
 .cover-info {z-index:2; position:absolute; left:var(--gutter); bottom:8%; width:30%; max-width:365px}
 .technique {font-size:clamp(27px,2.65vw,44px); font-weight:540; line-height:1.04; letter-spacing:-.04em}
 .cover-description {max-width:22em; margin:15px 0 23px; color:#d5d5d5; font-size:clamp(15px,1.08vw,18px);line-height:1.5}
@@ -187,7 +201,7 @@ footer {border-top:1px solid var(--line)}
 @media(max-width:800px) {
   .desktop-nav {display:none}.menu-toggle {display:block}.mast-actions {gap:8px}
   .sheet {border-radius:10px}.masthead {min-height:64px}
-  .cover-info {width:33%}.hero {height:500px}.cover-model {left:54%;height:90%}
+  .cover-info {width:33%}.hero {height:500px}.cover-model {left:49%;height:90%}
   .hero-frame {bottom:20px;right:20px}.hero-frame span {display:none}
   .about-grid {grid-template-columns:1fr .8fr 1.35fr;gap:12px}
   .protocol-note {padding:18px}.about-lead h2 {font-size:40px}
@@ -197,7 +211,7 @@ footer {border-top:1px solid var(--line)}
 }
 @media(min-width:641px) and (max-width:880px) {
   .hero {height:clamp(530px,69vw,600px)}
-  .cover-model {top:9.8cqw;height:90%;left:51%}
+  .cover-model {top:9.8cqw;height:90%;left:49%}
   .cover-info {display:grid;grid-template-columns:1fr 1.15fr auto;align-items:center;gap:15px;left:0;bottom:0;width:100%;max-width:none;padding:17px 3.5%;background:#080808}
   .cover-info:before {content:'';position:absolute;bottom:100%;left:0;right:0;height:35px;background:linear-gradient(transparent,#080808)}
   .technique {font-size:clamp(19px,2.7vw,25px)}
@@ -206,12 +220,16 @@ footer {border-top:1px solid var(--line)}
   .hero-frame {bottom:24%;right:3.5%}
 }
 @media(max-width:640px) {
+  #site-header {width:calc(100% - 20px)}
+  #site-header .masthead {min-height:48px;padding-inline:10px}
+  #site-header .brand img {width:24px;height:24px}
+  html {scroll-padding-top:70px}
   :root {--gutter:20px;--round:23px}body {padding:7px}.pad {padding-block:41px}
   .masthead,footer {padding-inline:15px;gap:7px}.masthead {min-height:60px}.brand {gap:6px;font-size:19px}.brand img {width:30px;height:30px}
   .header-button {padding:10px 12px;font-size:.73rem}.menu-toggle {width:34px;height:34px}.mast-actions {gap:5px}
   .hero {height:auto;padding-top:94%;background:#080808}
   .hero h1 {top:4cqw}
-  .cover-model {height:auto; width:71%;top:9.5cqw;left:53%;mask-image:linear-gradient(to right,#000 90%,transparent),linear-gradient(to bottom,#000 70%,transparent 99%)}
+  .cover-model {height:auto; width:71%;top:9.5cqw;left:49%;mask-image:linear-gradient(to right,#000 90%,transparent),linear-gradient(to bottom,#000 70%,transparent 99%)}
   .cover-info {position:relative;left:0;bottom:auto;width:100%;max-width:none;padding:0 var(--gutter) 27px;background:#080808}
   .cover-info:before {content:'';position:absolute;bottom:100%;left:0;right:0;height:37px;background:linear-gradient(transparent,#080808);pointer-events:none}
   .technique {font-size:clamp(24px,6.45vw,36px);line-height:1.1;letter-spacing:-.04em}.technique br {display:none}
