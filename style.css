@@ -29,7 +29,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible {outline:3px solid #7
 ::selection {background:#a9a9a9; color:#111111}
 svg {width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; flex:none}
 img {display:block; max-width:100%}
-main img, #photo-image {filter:grayscale(1)}
+.cover-model {filter:grayscale(1)}
 [hidden] {display:none!important}
 .symbols {position:absolute; width:0; height:0; overflow:hidden}
 .skip {position:fixed; z-index:20; left:16px; top:-100px; background:white; padding:10px 16px}
@@ -228,6 +228,11 @@ dialog {border-radius:22px}
 .offer-list {margin:22px 0;padding:16px 0 16px 17px;border-block:1px solid #ccc;font-size:.97rem}
 .offer-list li+li {margin-top:5px}
 .offer-price {font-size:2rem;font-weight:650;letter-spacing:-.05em}
+@media (min-width:881px) {
+  .peels {row-gap:clamp(20px,2.4vw,36px)}
+  .peel-notes {display:contents}
+  .bonus {grid-column:1 / -1;justify-self:center;width:min(100%,46rem);margin-top:0;text-align:center}
+}
 @media (max-width:1050px) {
   .hero {height:clamp(510px,51vw,590px)}.cover-model {height:91%}
   .cover-info {width:26.5%}.cover-info .button {padding:13px 17px}

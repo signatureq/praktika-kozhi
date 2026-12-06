@@ -84,7 +84,7 @@ let currentPhoto = 0;
 function showPhoto(index) {
   currentPhoto = (index + photos.length) % photos.length;
   const photo = photos[currentPhoto];
-  photoImage.src = 'assets/elena/' + photo.file + '.webp';
+  photoImage.src = 'assets/elena/' + photo.file + '.webp?v=19';
   photoImage.alt = photo.alt;
   document.getElementById('photo-title').textContent = photo.title;
   document.getElementById('photo-counter').textContent = (currentPhoto + 1) + ' / ' + photos.length;
