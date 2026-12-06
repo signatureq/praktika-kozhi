@@ -1,1 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#242424" stroke-width="2.3" stroke-linecap="round"><g transform="rotate(32 22 22)"><ellipse cx="22" cy="22" rx="15.3" ry="19.3"/><ellipse cx="22" cy="22" rx="10" ry="19.3"/><ellipse cx="22" cy="22" rx="4.3" ry="19.3"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="#222">
+  <path fill-rule="evenodd" d="M1 38 14 9h5l13 29h-6.1l-2.6-6.2H9.7L7.1 38Zm10.9-11.4h9.2l-4.6-10.9Z"/>
+  <path d="M46.6 14.6a15.5 15.5 0 0 0-23.9-.9l2.5 5.7a9.9 9.9 0 0 1 17-1.6Zm-4.3 14.9a10 10 0 0 1-13.2 2.4l2.8 6.4a15.5 15.5 0 0 0 14.8-5.6Z"/>
+</svg>
