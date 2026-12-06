@@ -228,8 +228,8 @@ footer {border-top:1px solid var(--line)}
   .masthead,footer {padding-inline:15px;gap:7px}.masthead {min-height:60px}.brand {gap:6px;font-size:19px}.brand img {width:30px;height:30px}
   .header-button {padding:10px 12px;font-size:.73rem}.menu-toggle {width:34px;height:34px}.mast-actions {gap:5px}
   .hero {height:auto;padding-top:94%;background:#080808}
-  .hero h1 {top:4cqw}
-  .cover-model {height:auto; width:71%;top:9.5cqw;left:49%;mask-image:linear-gradient(to right,#000 90%,transparent),linear-gradient(to bottom,#000 70%,transparent 99%)}
+  .hero h1 {top:8cqw}
+  .cover-model {height:auto; width:71%;top:13cqw;left:49%;mask-image:linear-gradient(to right,#000 90%,transparent),linear-gradient(to bottom,#000 70%,transparent 99%)}
   .cover-info {position:relative;left:0;bottom:auto;width:100%;max-width:none;padding:0 var(--gutter) 27px;background:#080808}
   .cover-info:before {content:'';position:absolute;bottom:100%;left:0;right:0;height:37px;background:linear-gradient(transparent,#080808);pointer-events:none}
   .technique {font-size:clamp(24px,6.45vw,36px);line-height:1.1;letter-spacing:-.04em}.technique br {display:none}
