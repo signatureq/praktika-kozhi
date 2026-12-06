@@ -1,4 +1,7 @@
 @font-face {
+  font-family:'Yeseva One'; src:url('assets/fonts/yeseva-one-cyrillic.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap
+}
+@font-face {
   font-family: Manrope; src:url('assets/fonts/manrope-cyrillic.woff2') format('woff2'); font-weight:200 800; font-display:swap;
   unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
 }
@@ -97,8 +100,8 @@ dialog p {font-size:.94rem; color:var(--muted); margin:8px 0}
 :root {--round:clamp(20px,2.4vw,36px)}
 .header-button,.button {border-radius:100px}
 .hero {position:relative; isolation:isolate; overflow:hidden; background:#080808; color:#f8f8f8; container-type:inline-size; height:clamp(580px,47.5vw,755px)}
-.hero h1 {position:absolute; z-index:0; inset:2cqw 0 auto; margin:0; text-align:center; font-size:15.5cqw; font-weight:550; line-height:1; letter-spacing:-.04em; word-spacing:.04em; white-space:nowrap}
-.cover-model {position:absolute; z-index:1; top:12cqw; left:51.5%; transform:translateX(-50%); height:92%; width:auto; max-width:none; pointer-events:none; mask-image:linear-gradient(to right,#000 89%,transparent), linear-gradient(to bottom,#000 87%,transparent);mask-composite:intersect}
+.hero h1 {position:absolute; z-index:0; inset:4.2cqw 0 auto; margin:0; text-align:center; font-family:'Yeseva One',Georgia,serif; font-size:12.8cqw; font-weight:400; line-height:1; text-transform:uppercase; letter-spacing:-.025em; word-spacing:.04em; white-space:nowrap}
+.cover-model {position:absolute; z-index:1; top:9cqw; left:51.5%; transform:translateX(-50%); height:92%; width:auto; max-width:none; pointer-events:none; mask-image:linear-gradient(to right,#000 89%,transparent), linear-gradient(to bottom,#000 87%,transparent);mask-composite:intersect}
 .cover-info {z-index:2; position:absolute; left:var(--gutter); bottom:8%; width:30%; max-width:365px}
 .technique {font-size:clamp(27px,2.65vw,44px); font-weight:540; line-height:1.04; letter-spacing:-.04em}
 .cover-description {max-width:22em; margin:15px 0 23px; color:#d5d5d5; font-size:clamp(15px,1.08vw,18px);line-height:1.5}
@@ -194,7 +197,7 @@ footer {border-top:1px solid var(--line)}
 }
 @media(min-width:641px) and (max-width:880px) {
   .hero {height:clamp(530px,69vw,600px)}
-  .cover-model {top:13.8cqw;height:90%;left:51%}
+  .cover-model {top:9.8cqw;height:90%;left:51%}
   .cover-info {display:grid;grid-template-columns:1fr 1.15fr auto;align-items:center;gap:15px;left:0;bottom:0;width:100%;max-width:none;padding:17px 3.5%;background:#080808}
   .cover-info:before {content:'';position:absolute;bottom:100%;left:0;right:0;height:35px;background:linear-gradient(transparent,#080808)}
   .technique {font-size:clamp(19px,2.7vw,25px)}
@@ -208,7 +211,7 @@ footer {border-top:1px solid var(--line)}
   .header-button {padding:10px 12px;font-size:.73rem}.menu-toggle {width:34px;height:34px}.mast-actions {gap:5px}
   .hero {height:auto;padding-top:94%;background:#080808}
   .hero h1 {top:4cqw}
-  .cover-model {height:auto; width:71%;top:17cqw;left:53%;mask-image:linear-gradient(to right,#000 90%,transparent),linear-gradient(to bottom,#000 70%,transparent 99%)}
+  .cover-model {height:auto; width:71%;top:9.5cqw;left:53%;mask-image:linear-gradient(to right,#000 90%,transparent),linear-gradient(to bottom,#000 70%,transparent 99%)}
   .cover-info {position:relative;left:0;bottom:auto;width:100%;max-width:none;padding:0 var(--gutter) 27px;background:#080808}
   .cover-info:before {content:'';position:absolute;bottom:100%;left:0;right:0;height:37px;background:linear-gradient(transparent,#080808);pointer-events:none}
   .technique {font-size:clamp(24px,6.45vw,36px);line-height:1.1;letter-spacing:-.04em}.technique br {display:none}
