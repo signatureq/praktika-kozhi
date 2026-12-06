@@ -93,12 +93,7 @@ dialog .close svg {width:20px; height:20px}
 /* The Bulgarian alternate gives Cyrillic el a distinct diagonal left leg. */
 .cover-el {font-language-override:"BGR"}
 .cover-model {position:absolute;z-index:1;top:9cqw;left:49%;transform:translateX(-50%);height:92%;width:auto;max-width:none;pointer-events:none;
-  /* Soften the cropped sleeve and shoulders while keeping the hair fully opaque. */
-  --lower-fade:87%;
-  mask-image:linear-gradient(to bottom,#000 var(--lower-fade),transparent),
-             linear-gradient(to bottom,#000 60%,transparent 65%),
-             linear-gradient(to right,#000 94%,transparent);
-  mask-composite:intersect,add;
+  mask-image:linear-gradient(to bottom,#000 87%,transparent);
 }
 .cover-info {z-index:2;position:absolute;left:var(--gutter);bottom:7.5%;width:29%;max-width:385px}
 .course-mark {display:flex;align-items:center;gap:8px;margin-bottom:16px}
@@ -220,7 +215,7 @@ dialog {border-radius:22px}
   .mast-actions {gap:6px}.header-button {padding:9px 12px;font-size:.74rem}.menu-toggle {width:35px;height:35px}
   .hero {height:auto;padding-top:94%;background:radial-gradient(ellipse at 50% 24%,#fafaf9,#ececea 76%)}
   .hero h1 {top:8cqw}
-  .cover-model {height:auto;width:71%;top:14.4cqw;left:47.5%;--lower-fade:70%}
+  .cover-model {height:auto;width:71%;top:14.4cqw;left:47.5%}
   .cover-info {position:relative;left:0;bottom:auto;width:100%;max-width:none;padding:0 var(--gutter) 27px;background:#ececea}
   .cover-info:before {content:'';position:absolute;bottom:100%;left:0;right:0;height:36px;background:linear-gradient(transparent,#ececea);pointer-events:none}
   .course-mark {font-size:.66rem;margin-bottom:8px}.course-mark img {width:16px;height:16px}
