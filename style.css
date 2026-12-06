@@ -280,6 +280,13 @@ footer {border-top:1px solid var(--line)}
   .cover-model {animation:portrait-settle 680ms cubic-bezier(.2,.7,.25,1)}
   #site-header:not([hidden]) {animation:menu-arrive 230ms ease-out}
 }
+@media screen and (prefers-reduced-motion:no-preference) {
+  [data-photo-reveal] {transition:opacity 850ms ease-out, scale 1s cubic-bezier(.2,.7,.25,1), translate 1s cubic-bezier(.2,.7,.25,1)}
+  [data-photo-reveal].photo-pending {opacity:.4; scale:.965; translate:0 14px; transition:none}
+}
+@media (min-width:881px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .cover-model {transform:translate(calc(-50% + var(--mouse-x,0px)),var(--mouse-y,0px)); transition:transform 650ms cubic-bezier(.18,.65,.25,1)}
+}
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}*,*::before,*::after {transition:none!important}
 }

@@ -16,6 +16,42 @@ const headerObserver = new IntersectionObserver(([entry]) => {
 }, {rootMargin:'-88px 0px 0px 0px'});
 headerObserver.observe(hero);
 
+const portrait = hero.querySelector('.cover-model');
+const desktopMotion = matchMedia('(min-width:881px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+
+function centerPortrait() {
+  portrait.style.removeProperty('--mouse-x');
+  portrait.style.removeProperty('--mouse-y');
+}
+
+hero.addEventListener('pointermove', event => {
+  if (!desktopMotion.matches || event.pointerType !== 'mouse') return;
+  const bounds = hero.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+  portrait.style.setProperty('--mouse-x', (x * 36).toFixed(1) + 'px');
+  portrait.style.setProperty('--mouse-y', (y * 16).toFixed(1) + 'px');
+});
+hero.addEventListener('pointerleave', centerPortrait);
+hero.addEventListener('pointercancel', centerPortrait);
+window.addEventListener('blur', centerPortrait);
+desktopMotion.addEventListener('change', centerPortrait);
+
+const photoObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.intersectionRatio < 0.22) continue;
+    entry.target.classList.remove('photo-pending');
+    photoObserver.unobserve(entry.target);
+  }
+}, {threshold:0.22});
+
+for (const photo of document.querySelectorAll('[data-photo-reveal]')) {
+  if (photo.getBoundingClientRect().top < window.innerHeight * 0.5) continue;
+  photo.classList.add('photo-pending');
+  photoObserver.observe(photo);
+}
+
+
 menuButton.addEventListener('click', () => setMenu(menu.hidden));
 menu.addEventListener('click', event => {
   if (event.target.closest('a')) setMenu(false);
