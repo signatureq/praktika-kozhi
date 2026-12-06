@@ -263,6 +263,23 @@ footer {border-top:1px solid var(--line)}
 @media(max-width:360px) {
   .masthead {padding-inline:9px;gap:4px}.header-button {padding:9px 10px;font-size:.67rem;white-space:nowrap}.brand {font-size:17px}.brand img {width:25px;height:25px}.case-card h3 {font-size:21px}
 }
+@keyframes cover-ink {
+  from {color:#b4b4b4}
+  to {color:#f8f8f8}
+}
+@keyframes portrait-settle {
+  from {opacity:.68; translate:0 7px}
+  to {opacity:1; translate:0 0}
+}
+@keyframes menu-arrive {
+  from {opacity:0; translate:0 -7px}
+  to {opacity:1; translate:0 0}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .hero h1 {animation:cover-ink 480ms ease-out}
+  .cover-model {animation:portrait-settle 680ms cubic-bezier(.2,.7,.25,1)}
+  #site-header:not([hidden]) {animation:menu-arrive 230ms ease-out}
+}
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}*,*::before,*::after {transition:none!important}
 }
