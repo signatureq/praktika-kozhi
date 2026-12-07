@@ -1,89 +1,28 @@
-const menu = document.getElementById('mobile-nav');
-const menuButton = document.querySelector('.menu-toggle');
+const menu = document.querySelector('.navigation');
+const toggle = document.querySelector('.menu-toggle');
+const mobile = window.matchMedia('(max-width: 700px)');
 
 function setMenu(open) {
-  menu.hidden = !open;
-  menuButton.setAttribute('aria-expanded', String(open));
-  menuButton.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  menu.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
 }
 
-const header = document.getElementById('site-header');
-const hero = document.querySelector('.hero');
-const headerObserver = new IntersectionObserver(([entry]) => {
-  const belowCover = !entry.isIntersecting && entry.boundingClientRect.bottom <= 88;
-  header.hidden = !belowCover;
-  if (!belowCover) setMenu(false);
-}, {rootMargin:'-88px 0px 0px 0px'});
-headerObserver.observe(hero);
-
-const portrait = hero.querySelector('.cover-model');
-const desktopMotion = matchMedia('(min-width:881px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-
-function centerPortrait() {
-  portrait.style.removeProperty('--mouse-x');
-  portrait.style.removeProperty('--mouse-y');
+function syncNavigation() {
+  setMenu(false);
+  toggle.hidden = !mobile.matches;
 }
 
-hero.addEventListener('pointermove', event => {
-  if (!desktopMotion.matches || event.pointerType !== 'mouse') return;
-  const bounds = hero.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-  portrait.style.setProperty('--mouse-x', (x * 6).toFixed(2) + 'px');
-  portrait.style.setProperty('--mouse-y', (y * 3).toFixed(2) + 'px');
+document.documentElement.classList.add('has-menu');
+syncNavigation();
+mobile.addEventListener('change', syncNavigation);
+toggle.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') === 'false'));
+document.addEventListener('click', event => {
+  if (!event.target.closest('.menu-toggle')) setMenu(false);
 });
-hero.addEventListener('pointerleave', centerPortrait);
-hero.addEventListener('pointercancel', centerPortrait);
-window.addEventListener('blur', centerPortrait);
-desktopMotion.addEventListener('change', centerPortrait);
-
-const photoObserver = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (entry.intersectionRatio < 0.22) continue;
-    entry.target.classList.remove('photo-pending');
-    photoObserver.unobserve(entry.target);
-  }
-}, {threshold:0.22});
-
-for (const photo of document.querySelectorAll('[data-photo-reveal]')) {
-  if (photo.getBoundingClientRect().top < window.innerHeight * 0.5) continue;
-  photo.classList.add('photo-pending');
-  photoObserver.observe(photo);
-}
-
-
-menuButton.addEventListener('click', () => setMenu(menu.hidden));
-menu.addEventListener('click', event => {
-  if (event.target.closest('a')) setMenu(false);
-});
-matchMedia('(min-width: 881px)').addEventListener('change', () => setMenu(false));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !menu.hidden) {
+  if (event.key === 'Escape' && menu.classList.contains('open')) {
     setMenu(false);
-    menuButton.focus();
+    toggle.focus();
   }
 });
-
-const accessDialog = document.getElementById('access-dialog');
-document.getElementById('show-access').addEventListener('click', () => accessDialog.showModal());
-
-const photoDialog = document.getElementById('photo-dialog');
-const photoImage = document.getElementById('photo-image');
-
-for (const button of document.querySelectorAll('.photo-button')) {
-  button.addEventListener('click', () => {
-    const portrait = button.querySelector('img');
-    photoImage.src = portrait.currentSrc || portrait.src;
-    photoImage.alt = portrait.alt;
-    photoDialog.showModal();
-  });
-}
-
-for (const dialog of document.querySelectorAll('dialog')) {
-  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  });
-}
