@@ -1,182 +1,115 @@
-(() => {
-  'use strict';
+const menu = document.getElementById('mobile-nav');
+const menuButton = document.querySelector('.menu-toggle');
 
-  const root = document.documentElement;
-  const mobile = window.matchMedia('(max-width: 800px)');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const navigation = document.getElementById('site-navigation');
-  const menuToggle = document.querySelector('.menu-toggle');
-  const dialog = document.getElementById('enroll-dialog');
+function setMenu(open) {
+  menu.hidden = !open;
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+}
 
-  root.classList.add('js');
+const header = document.getElementById('site-header');
+const hero = document.querySelector('.hero');
+const headerObserver = new IntersectionObserver(([entry]) => {
+  const belowCover = !entry.isIntersecting && entry.boundingClientRect.bottom <= 88;
+  header.hidden = !belowCover;
+  if (!belowCover) setMenu(false);
+}, {rootMargin:'-88px 0px 0px 0px'});
+headerObserver.observe(hero);
 
-  function setMenu(open) {
-    if (!navigation || !menuToggle) return;
-    const expanded = mobile.matches && open;
-    navigation.classList.toggle('is-open', expanded);
-    navigation.inert = mobile.matches && !expanded;
-    if (mobile.matches && !expanded) {
-      navigation.setAttribute('aria-hidden', 'true');
-    } else {
-      navigation.removeAttribute('aria-hidden');
-    }
-    menuToggle.setAttribute('aria-expanded', String(expanded));
-    menuToggle.setAttribute('aria-label', expanded ? 'Закрыть меню' : 'Открыть меню');
+const portrait = hero.querySelector('.cover-model');
+const desktopMotion = matchMedia('(min-width:881px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+
+function centerPortrait() {
+  portrait.style.removeProperty('--mouse-x');
+  portrait.style.removeProperty('--mouse-y');
+}
+
+hero.addEventListener('pointermove', event => {
+  if (!desktopMotion.matches || event.pointerType !== 'mouse') return;
+  const bounds = hero.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+  portrait.style.setProperty('--mouse-x', (x * 6).toFixed(2) + 'px');
+  portrait.style.setProperty('--mouse-y', (y * 3).toFixed(2) + 'px');
+});
+hero.addEventListener('pointerleave', centerPortrait);
+hero.addEventListener('pointercancel', centerPortrait);
+window.addEventListener('blur', centerPortrait);
+desktopMotion.addEventListener('change', centerPortrait);
+
+const photoObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.intersectionRatio < 0.22) continue;
+    entry.target.classList.remove('photo-pending');
+    photoObserver.unobserve(entry.target);
   }
+}, {threshold:0.22});
 
-  if (navigation && menuToggle) {
-    menuToggle.hidden = false;
+for (const photo of document.querySelectorAll('[data-photo-reveal]')) {
+  if (photo.getBoundingClientRect().top < window.innerHeight * 0.5) continue;
+  photo.classList.add('photo-pending');
+  photoObserver.observe(photo);
+}
+
+
+menuButton.addEventListener('click', () => setMenu(menu.hidden));
+menu.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
+});
+matchMedia('(min-width: 881px)').addEventListener('change', () => setMenu(false));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !menu.hidden) {
     setMenu(false);
-    menuToggle.addEventListener('click', () => {
-      setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
-    });
-    navigation.addEventListener('click', event => {
-      if (event.target.closest('a, .js-enroll')) setMenu(false);
-    });
-    document.addEventListener('click', event => {
-      if (!navigation.contains(event.target) && !menuToggle.contains(event.target)) setMenu(false);
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
-        setMenu(false);
-        menuToggle.focus();
-      }
-    });
-    mobile.addEventListener('change', () => setMenu(false));
+    menuButton.focus();
   }
+});
 
-  if (dialog) {
-    let lastTrigger = null;
-    let pointerStartedOutside = false;
-    const copyButton = dialog.querySelector('.copy-keyword');
-    const copyStatus = dialog.querySelector('.copy-status');
-    let copyRequest = 0;
+const accessDialog = document.getElementById('access-dialog');
+document.getElementById('show-access').addEventListener('click', () => accessDialog.showModal());
 
-    function resetCopyStatus() {
-      copyRequest += 1;
-      if (copyStatus) copyStatus.textContent = '';
-      if (copyButton) copyButton.disabled = false;
-    }
+const photos = [
+  {file:'studio-seated', title:'В студии', alt:'Елена Климова в белом костюме сидит на высоком стуле.'},
+  {file:'materials', title:'В кабинете', alt:'Елена за столом показывает набор косметических средств.'},
+  {file:'studio-close', title:'Студийный портрет', alt:'Елена в тёмном костюме держит в руке упаковки средств.'},
+  {file:'studio-white', title:'В белом', alt:'Портрет Елены в белом костюме в полный рост.'},
+  {file:'studio-black', title:'В тёмном', alt:'Студийный портрет Елены в тёмном костюме в полный рост.'},
+  {file:'cabinet-smile', title:'В белом халате', alt:'Улыбающаяся Елена в белом халате и чёрной перчатке.'},
+  {file:'cabinet-profile', title:'В рабочем халате', alt:'Крупный портрет Елены в кабинете с рукой у лица.'},
+  {file:'cabinet-portrait', title:'Портрет в кабинете', alt:'Елена в белом рабочем халате смотрит в камеру.'}
+];
+const photoDialog = document.getElementById('photo-dialog');
+const photoImage = document.getElementById('photo-image');
+let currentPhoto = 0;
 
-    function isOutsideDialog(event) {
-      const rect = dialog.getBoundingClientRect();
-      return event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom;
-    }
+function showPhoto(index) {
+  currentPhoto = (index + photos.length) % photos.length;
+  const photo = photos[currentPhoto];
+  photoImage.src = 'assets/elena/' + photo.file + '.webp';
+  photoImage.alt = photo.alt;
+  document.getElementById('photo-title').textContent = photo.title;
+  document.getElementById('photo-counter').textContent = (currentPhoto + 1) + ' / ' + photos.length;
+}
 
-    document.querySelectorAll('.js-enroll').forEach(button => {
-      button.addEventListener('click', event => {
-        event.preventDefault();
-        setMenu(false);
-        if (typeof dialog.showModal !== 'function') {
-          const contact = document.querySelector('.faq a[href^="https://ig.me/"]');
-          const fallback = contact || document.getElementById('enroll');
-          fallback?.scrollIntoView({ behavior: reducedMotion.matches ? 'instant' : 'smooth', block: 'center' });
-          contact?.focus({ preventScroll: true });
-          return;
-        }
-        if (dialog.open) return;
-        lastTrigger = button;
-        resetCopyStatus();
-        dialog.showModal();
-        document.body.classList.add('dialog-open');
-      });
-    });
-
-    dialog.querySelectorAll('.dialog-close').forEach(button => {
-      button.addEventListener('click', () => dialog.close());
-    });
-    dialog.addEventListener('pointerdown', event => {
-      pointerStartedOutside = event.target === dialog && isOutsideDialog(event);
-    });
-    dialog.addEventListener('click', event => {
-      const shouldClose = pointerStartedOutside && event.target === dialog && isOutsideDialog(event);
-      pointerStartedOutside = false;
-      if (shouldClose) dialog.close();
-    });
-    dialog.addEventListener('close', () => {
-      document.body.classList.remove('dialog-open');
-      resetCopyStatus();
-      if (lastTrigger?.isConnected) lastTrigger.focus({ preventScroll: true });
-    });
-
-    if (copyButton && copyStatus) {
-      copyStatus.setAttribute('aria-live', 'polite');
-      copyStatus.setAttribute('role', 'status');
-      copyButton.addEventListener('click', async () => {
-        const request = ++copyRequest;
-        copyStatus.textContent = '';
-        copyButton.disabled = true;
-        try {
-          if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
-          await navigator.clipboard.writeText('КУРС');
-          if (request === copyRequest && dialog.open) {
-            copyStatus.textContent = 'Слово «КУРС» скопировано.';
-          }
-        } catch {
-          if (request === copyRequest && dialog.open) {
-            copyStatus.textContent = 'Не удалось скопировать. Напишите слово «КУРС» вручную.';
-          }
-        } finally {
-          if (request === copyRequest) copyButton.disabled = false;
-        }
-      });
-    }
+document.querySelectorAll('[data-photo]').forEach(button => {
+  button.addEventListener('click', () => {
+    showPhoto(Number(button.dataset.photo));
+    photoDialog.showModal();
+  });
+});
+document.getElementById('next-photo').addEventListener('click', () => showPhoto(currentPhoto + 1));
+document.getElementById('prev-photo').addEventListener('click', () => showPhoto(currentPhoto - 1));
+photoDialog.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    showPhoto(currentPhoto + (event.key === 'ArrowRight' ? 1 : -1));
   }
+});
 
-  // Content remains visible even when animation or observation is unavailable.
-  if ('IntersectionObserver' in window && !reducedMotion.matches) {
-    const animations = new Set();
-    const revealObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        revealObserver.unobserve(entry.target);
-        if (reducedMotion.matches || typeof entry.target.animate !== 'function') return;
-        const animation = entry.target.animate(
-          [{ opacity: 0.6, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
-          { duration: 450, easing: 'cubic-bezier(.2,.65,.3,1)' }
-        );
-        animations.add(animation);
-        animation.finished.then(() => animations.delete(animation)).catch(() => animations.delete(animation));
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
-    reducedMotion.addEventListener('change', event => {
-      if (!event.matches) return;
-      revealObserver.disconnect();
-      animations.forEach(animation => animation.cancel());
-      animations.clear();
-    });
-  }
-
-  const mobileBar = document.querySelector('.mobile-enroll');
-  const hero = document.getElementById('course');
-  const enrollment = document.getElementById('enroll');
-  if (mobileBar && hero && enrollment && 'IntersectionObserver' in window) {
-    let heroVisible = true;
-    let enrollmentVisible = false;
-    let enrollmentPassed = false;
-
-    function syncMobileBar() {
-      const visible = mobile.matches && !heroVisible && !enrollmentVisible && !enrollmentPassed;
-      mobileBar.classList.toggle('is-visible', visible);
-      mobileBar.inert = !visible;
-      mobileBar.setAttribute('aria-hidden', String(!visible));
-    }
-
-    syncMobileBar();
-    const barObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.target === hero) heroVisible = entry.isIntersecting;
-        if (entry.target === enrollment) {
-          enrollmentVisible = entry.isIntersecting;
-          enrollmentPassed = entry.boundingClientRect.bottom < 0;
-        }
-      });
-      syncMobileBar();
-    }, { threshold: 0 });
-    barObserver.observe(hero);
-    barObserver.observe(enrollment);
-    mobile.addEventListener('change', syncMobileBar);
-  }
-})();
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.querySelector('.close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+}
